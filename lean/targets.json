@@ -24,6 +24,30 @@
           "value": "这一阈值精确确定四次积分算子何时出现负特征值，覆盖 Baker 所问区间的每个参数，包括分界点 $a=1$。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero is excluded and twelve is included as in §4.4. At a = 1 the strict right-hand side is false, and at a = 12 it is true. The real eigenvalue and vector requirements exclude λ = 0 and the zero vector.",
+        "correspondence": {
+          "conclusion": "The target asserts an integrable kernel product for each row and input, existence and uniqueness of the specified compact self-adjoint operator, and a strictly negative real eigenvalue with a nonzero vector exactly when 1 < a.",
+          "correspondence": "Equation (1) fixes the normalization and action. The frozen statement gives the numerical answer to the question in §4.4 as a proposition, with an almost-everywhere realization of the integral on L².",
+          "definitions": "The target specializes the normalized real kernel in equation (1) to exponent two. It embeds the kernel in the complex numbers when integrating the product with a complex Lebesgue L² representative.",
+          "hypotheses": "The outside universal quantifier ranges over real parameters a with 0 < a and a ≤ 12. The quartic exponent is fixed explicitly in the kernel.",
+          "reviewer": "site-review-pWgLElxpifwzVrZ9kZ7tU7Cy4Sayu9KBF7S4FQxYp40",
+          "scope": "The target answers the full interval question in §4.4. Proposition 2 concerns a > 12 at this exponent, and the fixed TrureTuring classification applies to all a > 0. The general classification from §1 at the remaining exponents is a separate question.",
+          "source_statement": "Baker's Open Problem in §4.4 asks which quartic parameters with 0 < a ≤ 12 yield a negative eigenvalue of the operator defined by equation (1)."
+        },
+        "dependencies": "The frozen Lean statement imports Mathlib for Lebesgue Lp, the Bochner integral, continuous linear maps, and compactness and adjoint predicates. Its statement makes no assumption of the TrureTuring result, which is cited separately as proof evidence.",
+        "domains": "The parameters and row variables are real. The Hilbert space is complex Lebesgue L² of the entire real line, and the realizations are continuous complex-linear endomorphisms of this space.",
+        "evidence": {
+          "audit_sha256": "72b04b357d27fa73a82264069cc5aafff46487c2d3f8a7fc91d012baece073cc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "efb33bc552904f45e4b048049246da4c71fe25790aa225deaf61847078c6cd8e"
+        },
+        "nonvacuity": "The interval includes parameters on both sides of the threshold, for instance a = 1 and a = 2. Indicators of bounded intervals of positive length give nonzero elements of the ambient L² space.",
+        "preparer": "site-publication-dbb792fff9e15b95aa76c9074e7181de1e0b8fd3",
+        "reviewer": "site-review-pWgLElxpifwzVrZ9kZ7tU7Cy4Sayu9KBF7S4FQxYp40",
+        "source_sha256": "781d6868949bbf54fe9f263822304a213135358e73774a073b59bba071ca6252",
+        "target_digest": "fa368f32f0d01f457024a4738838876e6edcf55988cdea53cfafe63dfa990a54"
+      },
       "source": {
         "authors": [
           "Charles E. Baker"
@@ -34,7 +58,7 @@
         "revision": "dbb792fff9e15b95aa76c9074e7181de1e0b8fd3",
         "sha256": "781d6868949bbf54fe9f263822304a213135358e73774a073b59bba071ca6252"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fa368f32f0d01f457024a4738838876e6edcf55988cdea53cfafe63dfa990a54"
     }
   }
