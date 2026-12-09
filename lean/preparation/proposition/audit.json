@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Representative values may differ on null sets, and equality of outputs is equality in the L² space.",
+      "clause": "complex-lebesgue-space",
+      "conclusion": "The same Hilbert space serves as both the domain and codomain of the frozen operator.",
+      "definitions": "Mathlib Lp with exponent two and complex coefficients over real volume is the complex Lebesgue L² space.",
+      "dependencies": "Equation (1) uses L² of the real line, and equation (2) uses complex Gram coefficients. The real kernel acts naturally on the complex space.",
+      "hypotheses": "The ambient space requires Lebesgue measure and square integrability. It allows arbitrary complex L² classes.",
+      "nonvacuity": "An indicator of an interval of length one gives an element of this space with strictly positive norm.",
+      "quantifiers": "The row and integration coordinates range over all real numbers, and subsequent clauses range over the entire input space.",
+      "scope_and_credit": "Baker supplies the integral operator and underlying line. The explicit complex Lebesgue L² type records the setting of the frozen formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At x = y = 0 the denominator before multiplying by pi is one, and along the diagonal the quartic term is retained.",
+      "clause": "quartic-kernel",
+      "conclusion": "The frozen real-valued kernel equals Baker's normalized kernel in equation (1) with exponent t set to two.",
+      "definitions": "The two squares and the outer square of the sum give degree four in the anisotropic term. Taking the reciprocal and dividing by pi reproduces the displayed fraction.",
+      "dependencies": "The comparison uses the normalized equation (1) on p. 1. In the integral realization the real kernel is embedded into the complex numbers.",
+      "hypotheses": "For admissible a the sum of the constant one and the nonnegative terms forces the denominator to be positive.",
+      "nonvacuity": "The constant term bounds the denominator away from zero for admissible a at every real pair.",
+      "quantifiers": "The real kernel is defined for real parameters and coordinates. The theorem uses it for every a in Baker's interval and every pair x, y.",
+      "scope_and_credit": "The normalization and kernel come from Baker's equation (1). The later TrureTuring theorem uses this same normalized quartic operator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is excluded, twelve is included, and one is an interior parameter within the original interval.",
+      "clause": "parameter-domain",
+      "conclusion": "All ensuing operator and eigenvalue obligations apply at each a satisfying both bounds.",
+      "definitions": "The exponent t is specialized through the square on x² + y² in the kernel definition.",
+      "dependencies": "Baker's §4.4 gives the domain directly, with the upper endpoint named a₀(2). Equation (1) determines what specializing the exponent means.",
+      "hypotheses": "The two antecedents implement the strict lower bound and the weak upper bound of the Open Problem.",
+      "nonvacuity": "The concrete positive values a = 1 and a = 12 satisfy the complete parameter hypothesis.",
+      "quantifiers": "The universal real parameter binder precedes both antecedents, covering every admissible parameter independently.",
+      "scope_and_credit": "The interval is Baker's stated quartic question. The wider all-positive parameter range belongs to the cited TrureTuring result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every row is covered including x = 0. Changes of the input representative on a Lebesgue null set preserve integrability in y.",
+      "clause": "row-integrability",
+      "conclusion": "The integrand in equation (1) is absolutely integrable as a function of y for each fixed row x and input f.",
+      "definitions": "Mathlib Integrable requires almost-everywhere strong measurability and finite norm integral of the complex kernel product in y.",
+      "dependencies": "The Lean condition uses the normalized kernel, complex scalar multiplication of values, and Lebesgue integration in the variable y.",
+      "hypotheses": "An input belongs to the complex Lebesgue L² space, and a satisfies the two original interval constraints.",
+      "nonvacuity": "Nonzero bounded-interval indicators are valid inputs, and a = 1 is a valid parameter for the row obligation.",
+      "quantifiers": "For each admissible parameter, pointwise row integrability is required for every L² input and every real row coordinate.",
+      "scope_and_credit": "The README spells out well-definedness of Baker's integral action. The fixed TrureTuring result explicitly establishes this quantified condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality is invariant under changes of output representatives on null sets, as required for a map on L² classes.",
+      "clause": "integral-realization",
+      "conclusion": "The predicate identifies the output class of the map with the integral formula in Baker's equation (1).",
+      "definitions": "The right-hand side is the Lebesgue integral over all real y of the normalized kernel times the complex input representative.",
+      "dependencies": "The row-integrability clause provides an ordinary Bochner integral, and the almost-everywhere comparison uses real volume on the output coordinate.",
+      "hypotheses": "The witnessing map is bounded and complex-linear on H, and the surrounding target asserts row integrability separately.",
+      "nonvacuity": "For the zero input the integral is zero almost everywhere. The predicate applies equally to nonzero interval indicators.",
+      "quantifiers": "The realizing map satisfies the equation for every input, with a Lebesgue almost-everywhere assertion in x for each input.",
+      "scope_and_credit": "Baker specifies the integral action in equation (1). The frozen README and Lean spell out the almost-everywhere interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The existence and both operator properties apply at a = 1 and a = 12 as well as throughout the intervening range.",
+      "clause": "compact-self-adjoint",
+      "conclusion": "There exists a compact self-adjoint continuous complex-linear map realizing the specified integral on H.",
+      "definitions": "The continuous linear map type expresses bounded complex linearity. The following conjuncts state compactness and self-adjointness.",
+      "dependencies": "Section 1 states boundedness and compactness for equation (1). The real symmetric kernel supplies the setting for self-adjointness of its integral realization.",
+      "hypotheses": "The parameter satisfies the same bounds as the spectral question, and the Hilbert space carries its usual complex inner product.",
+      "nonvacuity": "The assumptions hold at a = 2. Existence of the realizing operator is included in what must be shown.",
+      "quantifiers": "An operator is asserted to exist for every parameter in the interval, and the same witness meets all realization and spectral obligations.",
+      "scope_and_credit": "The frozen formulation explicitly requires these analytic facts for the operator Baker studies. The fixed TrureTuring theorem contains both operator properties.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Almost-everywhere agreement proves equality in the quotient at every input, allowing different pointwise representatives.",
+      "clause": "uniqueness-of-realization",
+      "conclusion": "The candidate map U equals T as a continuous linear map on the entire complex L² space.",
+      "definitions": "The comparison property is bakerQuarticRealizes for the same parameter and for all L² inputs.",
+      "dependencies": "For every input the two almost-everywhere equalities give equality of L² classes and continuous linear map extensionality gives U = T.",
+      "hypotheses": "Both maps satisfy the same Lebesgue almost-everywhere formula. No compactness or adjoint assumption is imposed on U.",
+      "nonvacuity": "The witness T itself satisfies the comparison predicate, so the comparison class contains a map for each parameter.",
+      "quantifiers": "Every bounded complex-linear endomorphism satisfying the integral relation is compared with the chosen witness T.",
+      "scope_and_credit": "The uniqueness obligation in the README makes the operator from Baker's equation (1) unambiguous. The fixed TrureTuring result has the same quantifier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a = 1 there is no strictly negative eigenvalue under the claimed equivalence. At a = 12 a negative eigenvalue is asserted.",
+      "clause": "negative-eigenvalue-threshold",
+      "conclusion": "A negative eigenvalue implies a > 1, and each a > 1 in the interval has a strictly negative real eigenvalue with a nonzero vector.",
+      "definitions": "The scalar is embedded into the complex numbers for the action on f, and the eigen-equation is an equality of L² classes for the realized operator.",
+      "dependencies": "The operator in the eigen-equation is the unique normalized integral realization. The fixed result's final conjunct gives the exact same equivalence.",
+      "hypotheses": "The hypothesis 0 < a ≤ 12 scopes the whole equivalence, and the negative-eigenvalue side requires strict negativity and a nonzero vector.",
+      "nonvacuity": "The interval contains admissible values at and above the threshold. The nonzero condition prevents the zero vector from witnessing a negative eigenvalue.",
+      "quantifiers": "For each admissible a the two directions relate the existence of a real scalar and a nonzero L² eigenvector to the strict comparison 1 < a.",
+      "scope_and_credit": "Baker's §4.4 poses the spectral question and Proposition 2 treats parameters strictly above twelve. The threshold one is the answer supplied by the later TrureTuring theorem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "efb33bc552904f45e4b048049246da4c71fe25790aa225deaf61847078c6cd8e",
+  "repository": "lean4human/L4H-20261209-162706-5862-BakerQuarticOperatorThreshold",
+  "reviewer_operation": "site-review-pWgLElxpifwzVrZ9kZ7tU7Cy4Sayu9KBF7S4FQxYp40",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Equation (1) on p. 1 fixes the integral over the real line, the normalized reciprocal kernel, and the L² space. The Open Problem in §4.4, p. 13 fixes exponent two and the entire interval 0 < a ≤ 12, and asks for existence of a negative eigenvalue. The frozen README spells out the threshold, real negative scalar, nonzero vector and L² eigenvector equality, and explicitly requires row integrability and the unique compact self-adjoint integral realization. Each obligation has a frozen README excerpt and the corresponding Lean fragment. The earlier near-zero question and the general classification at other exponents are separately attributed, and the exact threshold is credited to the later fixed TrureTuring theorem.",
+  "source_digest": "781d6868949bbf54fe9f263822304a213135358e73774a073b59bba071ca6252",
+  "target_id": "proposition"
+}
