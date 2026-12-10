@@ -2,7 +2,7 @@ import Mathlib
 
 open MeasureTheory
 
-abbrev BakerQuarticL2 := Lp ℂ 2 (volume : Measure ℝ)
+noncomputable abbrev BakerQuarticL2 := Lp ℂ 2 (volume : Measure ℝ)
 
 /-- The normalized kernel in Baker's equation (1) with exponent 2. -/
 noncomputable def bakerQuarticKernel (a x y : ℝ) : ℝ :=
