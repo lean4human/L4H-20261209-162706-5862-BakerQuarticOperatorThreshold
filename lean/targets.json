@@ -31,11 +31,11 @@
         "locator": "arXiv:1311.7094v2, §4.4, Open Problem, printed and PDF p. 13.",
         "path": "README.md",
         "prior_credit": "Baker poses the quartic question on the interval up to and including 12 and credits Mityagin and Sobolev for the earlier question near zero. His Proposition 2 establishes failure of positivity above 12 in the quartic case. The cited TrureTuring theorem determines the threshold for all positive quartic parameters.",
-        "revision": "dbb792fff9e15b95aa76c9074e7181de1e0b8fd3",
-        "sha256": "781d6868949bbf54fe9f263822304a213135358e73774a073b59bba071ca6252"
+        "revision": "aa7eb94264b6c76d07d7ff4447dc1aa208275513",
+        "sha256": "a16be1ac1af9f582b18d72f7859bc04ee3d873e6c5f8757da5972e2350cb760e"
       },
       "state": "preparing",
-      "target_digest": "fa368f32f0d01f457024a4738838876e6edcf55988cdea53cfafe63dfa990a54"
+      "target_digest": "f974de3ebb10a112cc56527c99444c4ee6ad06396daf04ee76a75462d6a06bf5"
     }
   }
 }
