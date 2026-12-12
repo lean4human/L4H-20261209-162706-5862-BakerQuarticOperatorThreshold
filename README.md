@@ -33,7 +33,7 @@ Location: arXiv:1311.7094v2, §4.4, Open Problem, printed and PDF p. 13.
 
 Baker poses the quartic question on the interval up to and including 12 and credits Mityagin and Sobolev for the earlier question near zero. His Proposition 2 establishes failure of positivity above 12 in the quartic case. The cited TrureTuring theorem determines the threshold for all positive quartic parameters.
 
-Previous manuscript commit: `dbb792fff9e15b95aa76c9074e7181de1e0b8fd3`
+Previous manuscript commit: `aa7eb94264b6c76d07d7ff4447dc1aa208275513`
 
 ## 中文题面
 
@@ -51,6 +51,14 @@ $$
 $$
 
 形式化目标还断言，对每个 $f\in H$ 和 $x\in\mathbb{R}$，被积函数关于 $y$ 绝对可积，并且存在紧自伴实现。该实现对每个 $f\in H$ 几乎处处满足积分公式，并在具有此性质的有界复线性映射中唯一。
+
+## Mathematical value
+
+For the positive parameters up to and including twelve in Baker’s question, the quartic integral operator has a negative eigenvalue exactly when the parameter exceeds one. At the threshold of one it has no negative eigenvalue.
+
+## 中文价值说明
+
+在 Baker 所问的区间内，参数为正且不超过十二。四次积分算子恰在参数大于一时有负特征值，参数等于阈值一时没有负特征值。
 
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
