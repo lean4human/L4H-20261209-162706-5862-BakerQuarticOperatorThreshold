@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero is excluded, twelve is included and one lies inside the parameter interval.",
+      "clause": "quartic-domain",
+      "conclusion": "The domain applies to row integrability, the operator realization and the spectral classification together.",
+      "definitions": "The exponent is fixed by the squared sum of squares in the specialized kernel. The parameter itself has type real.",
+      "dependencies": "The binder uses real order and the specialized kernel in the Mathlib target.",
+      "hypotheses": "Strict positivity and the inclusive bound of twelve reproduce the two conditions in Baker's open problem.",
+      "nonvacuity": "The interval contains one and twelve, and therefore contains test points on both sides of the spectral transition.",
+      "quantifiers": "The target universally quantifies over a real parameter and applies its entire conclusion whenever both inequalities hold.",
+      "scope_and_credit": "Baker's Section Four point Four poses the quartic question on this interval. The prior work of Mityagin and Sobolev concerns parameters near zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At both one and twelve the denominator remains positive for every pair of real coordinates.",
+      "clause": "space-and-normalized-kernel",
+      "conclusion": "The real kernel is cast to a complex scalar in the integral realization, and integration is over the real input coordinate.",
+      "definitions": "The squared difference and the square of the sum of squares are distinct denominator terms. Division by pi gives Baker's normalization.",
+      "dependencies": "The space, real number pi and Lebesgue measure use Mathlib. Baker's opening equation supplies the analytic formula.",
+      "hypotheses": "The target restricts the operator assertion to positive parameters up to twelve, and uses Lebesgue measure for both coordinates.",
+      "nonvacuity": "At both coordinates zero the kernel is the reciprocal of pi, so the normalized kernel has a nonzero value.",
+      "quantifiers": "The kernel takes any two real coordinates. The equation acts on arbitrary elements of the complex Lebesgue square integrable space.",
+      "scope_and_credit": "Baker defines the normalized operator in equation one. The complex coefficient convention is consistent with equation two and the first paragraph on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two included boundary cases of spectral interest, one and twelve, are covered by the same universal row property.",
+      "clause": "row-integrability",
+      "conclusion": "The norm of the complex integrand is integrable in the input coordinate for every row, so the integral in the action is well defined.",
+      "definitions": "Integrable applies to the product of the complex cast of the real kernel value and the input evaluated at the integration variable.",
+      "dependencies": "The statement uses Mathlib's integrability predicate over real Lebesgue measure. The fixed upstream result supplies the row estimate.",
+      "hypotheses": "The row property uses only the parameter assumptions and membership in the specified Lebesgue space.",
+      "nonvacuity": "The row property applies to nonzero square integrable inputs, such as the indicator of a finite interval, for every real row coordinate.",
+      "quantifiers": "For every parameter in scope, every element of the Hilbert space and every real row coordinate are quantified before the row integrability assertion.",
+      "scope_and_credit": "The manuscript makes the analytic well-definedness obligation explicit for Baker's integral action. The fixed Trureturing theorem establishes it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At both one and twelve the operator must be compact and self-adjoint regardless of its negative eigenvalue status.",
+      "clause": "integral-realization",
+      "conclusion": "The target's existential operator clause combines this realization predicate with compactness and self-adjointness.",
+      "definitions": "The realization is a bounded complex linear map on the specified Hilbert space, and its action agrees with the integral as a Lebesgue almost everywhere statement.",
+      "dependencies": "Mathlib provides continuous linear maps, almost everywhere equality, compactness and self-adjointness. The fixed declaration supplies all the operator obligations.",
+      "hypotheses": "The realization must exist throughout the stated parameter interval, with row integrability supplied by the first conjunct.",
+      "nonvacuity": "The existential clause still requires the integral operator when the spectral equivalence rules out a negative eigenvalue.",
+      "quantifiers": "After choosing the parameter, one operator must realize the integral for every input. Almost everywhere equality is taken in the output coordinate separately for each input.",
+      "scope_and_credit": "Page one states boundedness and compactness, and Section Four point One records real symmetry. The formalization makes the almost everywhere realization and self-adjointness explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The assertion holds with the parameter equal to one or equal to twelve regardless of the negative eigenvalue classification.",
+      "clause": "compact-self-adjoint-realization",
+      "conclusion": "The existential conjunct supplies one map that realizes the kernel and has both of the stated operator properties.",
+      "definitions": "Compactness and self-adjointness are Mathlib properties of the same bounded complex linear map that realizes the integral.",
+      "dependencies": "The fixed Trureturing declaration supplies the compact self-adjoint realization for any positive parameter.",
+      "hypotheses": "The property uses the positive real parameter and the quartic kernel on Lebesgue square integrable functions.",
+      "nonvacuity": "The witness must agree almost everywhere with the displayed integral for every input. Compactness alone would leave that witness undetermined.",
+      "quantifiers": "Every parameter in the given interval has an operator witness on the specified Hilbert space.",
+      "scope_and_credit": "Baker describes the operator as bounded and compact and records the symmetry of its kernel. The formal target expressly requires compactness and self-adjointness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The uniqueness statement applies also when the parameter equals the spectral threshold or the upper endpoint.",
+      "clause": "unique-bounded-realization",
+      "conclusion": "Every bounded complex linear realization equals the witness used in the spectral assertion.",
+      "definitions": "The premise uses the exact same integral realization predicate. The conclusion is equality of continuous linear maps.",
+      "dependencies": "The fixed theorem proves uniqueness using extensional equality of Lebesgue space elements and of continuous linear maps.",
+      "hypotheses": "A competing operator must agree with the integral for every input almost everywhere. No compactness or self-adjointness hypothesis is required of that candidate.",
+      "nonvacuity": "The chosen operator satisfies the comparison premise itself and the previously required existence ensures at least one realization.",
+      "quantifiers": "For each parameter the operator witness is compared with every bounded complex linear candidate realizing the same integral.",
+      "scope_and_credit": "This is an explicit formal consequence of realizing Baker's single integral action on the given Hilbert space.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no negative eigenvalue at one. Twelve is in scope and has a negative eigenvalue. Zero lies outside the admissible interval.",
+      "clause": "strict-negative-spectrum",
+      "conclusion": "A negative eigenvalue implies that the parameter exceeds one, and every admissible parameter exceeding one has a negative eigenvalue.",
+      "definitions": "The scalar is real and strictly negative. The vector equation uses this scalar via its complex embedding, on the same operator witness.",
+      "dependencies": "The fixed upstream theorem gives this same eigenvalue biconditional for every positive parameter and thereby gives it on Baker's interval.",
+      "hypotheses": "The parameter is positive and at most twelve. The equivalence refers to the compact self-adjoint integral realization already required.",
+      "nonvacuity": "The vector witness must be nonzero and the scalar cannot vanish. For example, the included value twelve tests the existence direction.",
+      "quantifiers": "For every allowed parameter, the real eigenvalue and the nonzero Hilbert space vector are existential witnesses on the left of a biconditional.",
+      "scope_and_credit": "Baker asks which quartic parameters have a negative eigenvalue. Proposition Two handles parameters above twelve. Trureturing supplies the exact threshold.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "183063eb4698641bf70fa0527ca9c36ccc623a69fa1a7252104e081a19c75f5f",
+  "repository": "lean4human/L4H-20261209-162706-5862-BakerQuarticOperatorThreshold",
+  "reviewer_operation": "site-review-NPEMCAYme1J9UgUIzL0K6YmQl33JjkX_LRP7m67kBjc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript gives the normalized kernel and integral action from Baker's first equation, the exact interval and spectral question from Section Four point Four, and the analytic obligations for its realization. The two language statements convey the same quantifier, kernel normalization, nonzero vector condition and strict spectral threshold. The seven anchors cover the domain, space and kernel, integrability, the almost everywhere action, compact self-adjoint existence, uniqueness, and the bidirectional classification, including both relevant included boundary values.",
+  "source_digest": "be821436e7d4bde63b938979305c34151fdf722012f55953eebc8a913d107ec0",
+  "target_id": "proposition"
+}

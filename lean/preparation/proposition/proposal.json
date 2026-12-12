@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix the exponent $t=2$ and take a real parameter $0<a\\le 12$.",
+      "id": "quartic-domain",
+      "lean_fragment": "∀ a : ℝ, 0 < a → a ≤ 12 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $K_{2,a}$ be the integral operator on $H=L^2(\\mathbb{R},dx;\\mathbb{C})$ with the normalized kernel from Baker's equation (1).\n$$\nk_a(x,y)=\\frac{1}{\\pi\\bigl(1+(x-y)^2+a(x^2+y^2)^2\\bigr)},\\qquad\n(K_{2,a}f)(x)=\\int_{\\mathbb{R}} k_a(x,y) f(y)\\,dy.\n$$",
+      "id": "space-and-normalized-kernel",
+      "lean_fragment": "noncomputable abbrev BakerQuarticL2 := Lp ℂ 2 (volume : Measure ℝ)\n\n/-- The normalized kernel in Baker's equation (1) with exponent 2. -/\nnoncomputable def bakerQuarticKernel (a x y : ℝ) : ℝ :=\n  (1 + (x - y) ^ 2 + a * (x ^ 2 + y ^ 2) ^ 2)⁻¹ / Real.pi",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The target also asserts that, for every $f\\in H$ and $x\\in\\mathbb{R}$, the integrand is absolutely integrable in $y$",
+      "id": "row-integrability",
+      "lean_fragment": "(∀ (f : BakerQuarticL2) (x : ℝ), Integrable\n      (fun y : ℝ => (bakerQuarticKernel a x y : ℂ) * f y) volume)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "This realization satisfies the integral formula almost everywhere for each $f\\in H$",
+      "id": "integral-realization",
+      "lean_fragment": "def bakerQuarticRealizes (a : ℝ) (T : BakerQuarticL2 →L[ℂ] BakerQuarticL2) : Prop :=\n  ∀ f : BakerQuarticL2, (fun x : ℝ => T f x) =ᵐ[volume]\n    fun x => ∫ y : ℝ, (bakerQuarticKernel a x y : ℂ) * f y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and that a compact self-adjoint realization exists.",
+      "id": "compact-self-adjoint-realization",
+      "lean_fragment": "∃ T : BakerQuarticL2 →L[ℂ] BakerQuarticL2,\n      bakerQuarticRealizes a T ∧\n      IsCompactOperator T ∧ IsSelfAdjoint T",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and is unique among bounded complex-linear maps with that property.",
+      "id": "unique-bounded-realization",
+      "lean_fragment": "(∀ U : BakerQuarticL2 →L[ℂ] BakerQuarticL2, bakerQuarticRealizes a U → U = T)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Baker asks for which parameters $0<a\\le 12$ this operator has a negative eigenvalue. Determine the exact threshold by proving that, for every such $a$,\n$$\n\\bigl(\\exists\\,\\lambda\\in\\mathbb{R},\\ \\exists\\, f\\in H,\n  \\lambda<0\\ \\land\\ f\\ne 0\\ \\land\\ K_{2,a}f=\\lambda f\\bigr)\n\\quad\\Longleftrightarrow\\quad 1<a.\n$$",
+      "id": "strict-negative-spectrum",
+      "lean_fragment": "((∃ l : ℝ, l < 0 ∧ ∃ f : BakerQuarticL2, f ≠ 0 ∧ T f = (l : ℂ) • f) ↔ 1 < a)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d2234254268a72a88c056e71a4e665ea8d4433e5",
+  "reading": {
+    "en": {
+      "contribution": "The target classifies the entire interval. A strictly negative eigenvalue exists exactly when the parameter exceeds one. It also establishes row integrability and the existence and uniqueness of the compact self-adjoint integral realization among bounded complex linear realizations.",
+      "credit": "Charles E. Baker poses the interval question in Section Four point Four and credits Boris S. Mityagin and Alexander V. Sobolev for the earlier question near zero. Baker establishes failure of positivity above twelve in the quartic case. The fixed Trureturing result proves the threshold for every positive quartic parameter.",
+      "motivation": "Baker asks which positive parameters up to and including twelve give the normalized quartic integral operator a negative eigenvalue.",
+      "statement": "Let $K_{2,a}$ be the integral operator on $H=L^2(\\mathbb{R},dx;\\mathbb{C})$ with the normalized kernel from Baker's equation (1).\n$$\nk_a(x,y)=\\frac{1}{\\pi\\bigl(1+(x-y)^2+a(x^2+y^2)^2\\bigr)},\\qquad\n(K_{2,a}f)(x)=\\int_{\\mathbb{R}} k_a(x,y) f(y)\\,dy.\n$$\n\nBaker asks for which parameters $0<a\\le 12$ this operator has a negative eigenvalue. Determine the exact threshold by proving that, for every such $a$,\n$$\n\\bigl(\\exists\\,\\lambda\\in\\mathbb{R},\\ \\exists\\, f\\in H,\n  \\lambda<0\\ \\land\\ f\\ne 0\\ \\land\\ K_{2,a}f=\\lambda f\\bigr)\n\\quad\\Longleftrightarrow\\quad 1<a.\n$$\n\nThe target also asserts that, for every $f\\in H$ and $x\\in\\mathbb{R}$, the integrand is absolutely integrable in $y$ and that a compact self-adjoint realization exists. This realization satisfies the integral formula almost everywhere for each $f\\in H$ and is unique among bounded complex-linear maps with that property.",
+      "title": "The negative-eigenvalue threshold for Baker’s quartic integral operator"
+    },
+    "zh": {
+      "contribution": "目标给出全区间判据，参数严格大于一时且仅在此时存在负特征值。目标同时给出对每个输入和每一行的可积性，并证明紧自伴积分实现存在且在有界复线性实现中唯一。",
+      "credit": "Charles E. Baker 在第四节第四小节提出该区间问题，并将更早的近零问题归功于 Boris S. Mityagin 和 Alexander V. Sobolev。Baker 证明了四次情形在参数大于十二时失去正性。固定的 Trureturing 声明证明所有正参数的精确阈值。",
+      "motivation": "Baker 追问归一化四次积分算子何时出现负特征值，考察从零以上到十二且包含十二的所有参数。",
+      "statement": "设 $K_{2,a}$ 为 $H=L^2(\\mathbb{R},dx;\\mathbb{C})$ 上的积分算子，取 Baker 原文式 (1) 中的归一化核。\n$$\nk_a(x,y)=\\frac{1}{\\pi\\bigl(1+(x-y)^2+a(x^2+y^2)^2\\bigr)},\\qquad\n(K_{2,a}f)(x)=\\int_{\\mathbb{R}} k_a(x,y) f(y)\\,dy.\n$$\n\nBaker 问参数 $0<a\\le 12$ 中哪些使该算子具有负特征值。请确定精确阈值，证明对每个这样的 $a$ 都有\n$$\n\\bigl(\\exists\\,\\lambda\\in\\mathbb{R},\\ \\exists\\, f\\in H,\n  \\lambda<0\\ \\land\\ f\\ne 0\\ \\land\\ K_{2,a}f=\\lambda f\\bigr)\n\\quad\\Longleftrightarrow\\quad 1<a.\n$$\n\n形式化目标还断言，对每个 $f\\in H$ 和 $x\\in\\mathbb{R}$，被积函数关于 $y$ 绝对可积，并且存在紧自伴实现。该实现对每个 $f\\in H$ 几乎处处满足积分公式，并在具有此性质的有界复线性映射中唯一。",
+      "title": "Baker 四次积分算子的负特征值阈值"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-162706-5862-BakerQuarticOperatorThreshold",
+  "review_scope": {
+    "boundary_cases": "Zero is excluded. One is included and has no negative eigenvalue. Twelve is included and has a negative eigenvalue.",
+    "correspondence": {
+      "conclusion": "For each admissible parameter, a negative real eigenvalue with a nonzero eigenvector exists exactly when the parameter exceeds one. The target includes row integrability and the unique bounded complex linear realization, which is compact and self-adjoint.",
+      "correspondence": "The first conjunct ensures every row integral is defined. The operator witness satisfies the integral formula almost everywhere for each input. The spectral equivalence concerns this witness.",
+      "definitions": "Baker's first equation supplies the real normalized kernel and Lebesgue integral action. The Lean statement uses complex square integrable functions and bounded complex linear operators.",
+      "hypotheses": "The exponent is fixed to two. The parameter is real, strictly positive and at most twelve. The input and output coordinates carry real Lebesgue measure.",
+      "reviewer": "site-review-NPEMCAYme1J9UgUIzL0K6YmQl33JjkX_LRP7m67kBjc",
+      "scope": "The target answers Baker's quartic interval question. The fixed Trureturing declaration covers all positive quartic parameters, and Baker's paper also poses the wider positivity classification for varying exponents.",
+      "source_statement": "Baker's Open Problem in Section Four point Four asks which positive quartic parameters up to and including twelve admit a negative eigenvalue."
+    },
+    "dependencies": "The target defines the normalized quartic kernel using Mathlib, and the solution cites the fixed Trureturing declaration that realizes the same kernel and proves the spectral threshold.",
+    "domains": "Both variables range over the real line with Lebesgue measure. Inputs and outputs are complex square integrable classes, and an eigenvalue witness is real.",
+    "nonvacuity": "The interval contains parameters on both sides of one, and the equivalence requires an actual nonzero eigenvector over the part above one.",
+    "preparer": "site-publication-d2234254268a72a88c056e71a4e665ea8d4433e5",
+    "reviewer": "site-review-NPEMCAYme1J9UgUIzL0K6YmQl33JjkX_LRP7m67kBjc",
+    "source_sha256": "be821436e7d4bde63b938979305c34151fdf722012f55953eebc8a913d107ec0",
+    "target_digest": "f974de3ebb10a112cc56527c99444c4ee6ad06396daf04ee76a75462d6a06bf5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Charles E. Baker"
+    ],
+    "locator": "arXiv:1311.7094v2, §4.4, Open Problem, printed and PDF p. 13.",
+    "path": "README.md",
+    "prior_credit": "Baker poses the quartic question on the interval up to and including 12 and credits Mityagin and Sobolev for the earlier question near zero. His Proposition 2 establishes failure of positivity above 12 in the quartic case. The cited TrureTuring theorem determines the threshold for all positive quartic parameters.",
+    "revision": "d2234254268a72a88c056e71a4e665ea8d4433e5",
+    "sha256": "be821436e7d4bde63b938979305c34151fdf722012f55953eebc8a913d107ec0"
+  },
+  "source_digest": "be821436e7d4bde63b938979305c34151fdf722012f55953eebc8a913d107ec0",
+  "sources": {
+    "README.md": {
+      "sha256": "be821436e7d4bde63b938979305c34151fdf722012f55953eebc8a913d107ec0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory\n\nnoncomputable abbrev BakerQuarticL2 := Lp ℂ 2 (volume : Measure ℝ)\n\n/-- The normalized kernel in Baker's equation (1) with exponent 2. -/\nnoncomputable def bakerQuarticKernel (a x y : ℝ) : ℝ :=\n  (1 + (x - y) ^ 2 + a * (x ^ 2 + y ^ 2) ^ 2)⁻¹ / Real.pi\n\n/-- A bounded complex-linear map realizes the integral on Lebesgue L². -/\ndef bakerQuarticRealizes (a : ℝ) (T : BakerQuarticL2 →L[ℂ] BakerQuarticL2) : Prop :=\n  ∀ f : BakerQuarticL2, (fun x : ℝ => T f x) =ᵐ[volume]\n    fun x => ∫ y : ℝ, (bakerQuarticKernel a x y : ℂ) * f y\n\n/-- Negative eigenvalues in the interval asked about in Baker's §4.4. -/\ndef wishpool_target_prop : Prop :=\n  ∀ a : ℝ, 0 < a → a ≤ 12 →\n    (∀ (f : BakerQuarticL2) (x : ℝ), Integrable\n      (fun y : ℝ => (bakerQuarticKernel a x y : ℂ) * f y) volume) ∧\n    ∃ T : BakerQuarticL2 →L[ℂ] BakerQuarticL2,\n      bakerQuarticRealizes a T ∧\n      IsCompactOperator T ∧ IsSelfAdjoint T ∧\n      (∀ U : BakerQuarticL2 →L[ℂ] BakerQuarticL2, bakerQuarticRealizes a U → U = T) ∧\n      ((∃ l : ℝ, l < 0 ∧ ∃ f : BakerQuarticL2, f ≠ 0 ∧ T f = (l : ℂ) • f) ↔ 1 < a)\n",
+    "state": "preparing",
+    "target_digest": "f974de3ebb10a112cc56527c99444c4ee6ad06396daf04ee76a75462d6a06bf5"
+  },
+  "target_id": "proposition"
+}
