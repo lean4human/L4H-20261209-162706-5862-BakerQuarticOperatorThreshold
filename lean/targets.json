@@ -16,12 +16,12 @@
         "en": {
           "statement": "Let $K_{2,a}$ be the integral operator on $H=L^2(\\mathbb{R},dx;\\mathbb{C})$ with the normalized kernel from Baker's equation (1).\n$$\nk_a(x,y)=\\frac{1}{\\pi\\bigl(1+(x-y)^2+a(x^2+y^2)^2\\bigr)},\\qquad\n(K_{2,a}f)(x)=\\int_{\\mathbb{R}} k_a(x,y) f(y)\\,dy.\n$$\n\nBaker asks for which parameters $0<a\\le 12$ this operator has a negative eigenvalue. Determine the exact threshold by proving that, for every such $a$,\n$$\n\\bigl(\\exists\\,\\lambda\\in\\mathbb{R},\\ \\exists\\, f\\in H,\n  \\lambda<0\\ \\land\\ f\\ne 0\\ \\land\\ K_{2,a}f=\\lambda f\\bigr)\n\\quad\\Longleftrightarrow\\quad 1<a.\n$$\n\nThe target also asserts that, for every $f\\in H$ and $x\\in\\mathbb{R}$, the integrand is absolutely integrable in $y$ and that a compact self-adjoint realization exists. This realization satisfies the integral formula almost everywhere for each $f\\in H$ and is unique among bounded complex-linear maps with that property.",
           "title": "The negative-eigenvalue threshold for Baker’s quartic integral operator",
-          "value": "The threshold determines precisely when a negative eigenvalue appears in the quartic integral model. It classifies every parameter in Baker's interval, including the endpoint $a=1$."
+          "value": "For the positive parameters up to and including twelve in Baker’s question, the quartic integral operator has a negative eigenvalue exactly when the parameter exceeds one. At the threshold of one it has no negative eigenvalue."
         },
         "zh": {
           "statement": "设 $K_{2,a}$ 为 $H=L^2(\\mathbb{R},dx;\\mathbb{C})$ 上的积分算子，取 Baker 原文式 (1) 中的归一化核。\n$$\nk_a(x,y)=\\frac{1}{\\pi\\bigl(1+(x-y)^2+a(x^2+y^2)^2\\bigr)},\\qquad\n(K_{2,a}f)(x)=\\int_{\\mathbb{R}} k_a(x,y) f(y)\\,dy.\n$$\n\nBaker 问参数 $0<a\\le 12$ 中哪些使该算子具有负特征值。请确定精确阈值，证明对每个这样的 $a$ 都有\n$$\n\\bigl(\\exists\\,\\lambda\\in\\mathbb{R},\\ \\exists\\, f\\in H,\n  \\lambda<0\\ \\land\\ f\\ne 0\\ \\land\\ K_{2,a}f=\\lambda f\\bigr)\n\\quad\\Longleftrightarrow\\quad 1<a.\n$$\n\n形式化目标还断言，对每个 $f\\in H$ 和 $x\\in\\mathbb{R}$，被积函数关于 $y$ 绝对可积，并且存在紧自伴实现。该实现对每个 $f\\in H$ 几乎处处满足积分公式，并在具有此性质的有界复线性映射中唯一。",
           "title": "Baker 四次积分算子的负特征值阈值",
-          "value": "这一阈值精确确定四次积分算子何时出现负特征值，覆盖 Baker 所问区间的每个参数，包括分界点 $a=1$。"
+          "value": "在 Baker 所问的区间内，参数为正且不超过十二。四次积分算子恰在参数大于一时有负特征值，参数等于阈值一时没有负特征值。"
         }
       },
       "source": {
@@ -31,8 +31,8 @@
         "locator": "arXiv:1311.7094v2, §4.4, Open Problem, printed and PDF p. 13.",
         "path": "README.md",
         "prior_credit": "Baker poses the quartic question on the interval up to and including 12 and credits Mityagin and Sobolev for the earlier question near zero. His Proposition 2 establishes failure of positivity above 12 in the quartic case. The cited TrureTuring theorem determines the threshold for all positive quartic parameters.",
-        "revision": "aa7eb94264b6c76d07d7ff4447dc1aa208275513",
-        "sha256": "a16be1ac1af9f582b18d72f7859bc04ee3d873e6c5f8757da5972e2350cb760e"
+        "revision": "d2234254268a72a88c056e71a4e665ea8d4433e5",
+        "sha256": "be821436e7d4bde63b938979305c34151fdf722012f55953eebc8a913d107ec0"
       },
       "state": "preparing",
       "target_digest": "f974de3ebb10a112cc56527c99444c4ee6ad06396daf04ee76a75462d6a06bf5"
