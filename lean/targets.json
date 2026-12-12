@@ -24,6 +24,30 @@
           "value": "在 Baker 所问的区间内，参数为正且不超过十二。四次积分算子恰在参数大于一时有负特征值，参数等于阈值一时没有负特征值。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero is excluded. One is included and has no negative eigenvalue. Twelve is included and has a negative eigenvalue.",
+        "correspondence": {
+          "conclusion": "For each admissible parameter, a negative real eigenvalue with a nonzero eigenvector exists exactly when the parameter exceeds one. The target includes row integrability and the unique bounded complex linear realization, which is compact and self-adjoint.",
+          "correspondence": "The first conjunct ensures every row integral is defined. The operator witness satisfies the integral formula almost everywhere for each input. The spectral equivalence concerns this witness.",
+          "definitions": "Baker's first equation supplies the real normalized kernel and Lebesgue integral action. The Lean statement uses complex square integrable functions and bounded complex linear operators.",
+          "hypotheses": "The exponent is fixed to two. The parameter is real, strictly positive and at most twelve. The input and output coordinates carry real Lebesgue measure.",
+          "reviewer": "site-review-NPEMCAYme1J9UgUIzL0K6YmQl33JjkX_LRP7m67kBjc",
+          "scope": "The target answers Baker's quartic interval question. The fixed Trureturing declaration covers all positive quartic parameters, and Baker's paper also poses the wider positivity classification for varying exponents.",
+          "source_statement": "Baker's Open Problem in Section Four point Four asks which positive quartic parameters up to and including twelve admit a negative eigenvalue."
+        },
+        "dependencies": "The target defines the normalized quartic kernel using Mathlib, and the solution cites the fixed Trureturing declaration that realizes the same kernel and proves the spectral threshold.",
+        "domains": "Both variables range over the real line with Lebesgue measure. Inputs and outputs are complex square integrable classes, and an eigenvalue witness is real.",
+        "evidence": {
+          "audit_sha256": "17883e44b83844ba36080514af9707b3b50ef817ca6931ccb4abb994e30f45c9",
+          "owner_pull_request": 2,
+          "proposal_sha256": "183063eb4698641bf70fa0527ca9c36ccc623a69fa1a7252104e081a19c75f5f"
+        },
+        "nonvacuity": "The interval contains parameters on both sides of one, and the equivalence requires an actual nonzero eigenvector over the part above one.",
+        "preparer": "site-publication-d2234254268a72a88c056e71a4e665ea8d4433e5",
+        "reviewer": "site-review-NPEMCAYme1J9UgUIzL0K6YmQl33JjkX_LRP7m67kBjc",
+        "source_sha256": "be821436e7d4bde63b938979305c34151fdf722012f55953eebc8a913d107ec0",
+        "target_digest": "f974de3ebb10a112cc56527c99444c4ee6ad06396daf04ee76a75462d6a06bf5"
+      },
       "source": {
         "authors": [
           "Charles E. Baker"
@@ -34,7 +58,7 @@
         "revision": "d2234254268a72a88c056e71a4e665ea8d4433e5",
         "sha256": "be821436e7d4bde63b938979305c34151fdf722012f55953eebc8a913d107ec0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f974de3ebb10a112cc56527c99444c4ee6ad06396daf04ee76a75462d6a06bf5"
     }
   }
